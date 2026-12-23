@@ -24,11 +24,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <StoreProvider demo={!isSupabaseConfigured}>
           <a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
-          {!isSupabaseConfigured && (
-            <p className="bg-amber-100 px-4 py-1.5 text-center text-xs font-medium text-amber-900">
-              Demo mode: sample prices and stock. Orders are not saved and no payment is taken.
-            </p>
-          )}
           <Header name={settings.storeName} />
           <main id="main" className="min-h-[60vh]">{children}</main>
           <Footer settings={settings} />
