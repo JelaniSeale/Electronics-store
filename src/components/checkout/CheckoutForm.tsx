@@ -17,14 +17,14 @@ export default function CheckoutForm({ products, settings }: { products: Product
   const { ready, clear } = useStore();
   const { lines, subtotal, savings, valid } = useCartLines(products);
   const delivery = settings.delivery.filter((d) => d.enabled);
-  const methods = (["card", "bank", "cod"] as const).filter((m) => settings.payments[m]);
+  const methods = settings.payments.card ? (["card"] as const) : [];
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", address: "", city: "", notes: "", deliveryId: delivery[0]?.id ?? "" });
-  const [method, setMethod] = useState<PaymentMethod>(methods[0] ?? "cod");
+  const [method, setMethod] = useState<PaymentMethod>("card");
   const [card, setCard] = useState(emptyCard);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const fee = delivery.find((d) => d.id === form.deliveryId)?.feeCents ?? 0;
-  const needsAddress = form.deliveryId !== "pickup";
+  const needsAddress = true;
 
   if (!ready) return <p className="mt-6 text-neutral-500">Loading…</p>;
   if (!valid) return <p className="mt-6">Your cart needs attention. <Link href="/cart" className="underline">Go to cart</Link></p>;
@@ -91,11 +91,11 @@ export default function CheckoutForm({ products, settings }: { products: Product
           {methods.map((m) => (
             <label key={m} className="mb-2 flex cursor-pointer items-center gap-3 rounded-xl border border-neutral-200 p-3 text-sm font-medium has-checked:border-neutral-900">
               <input type="radio" name="method" checked={method === m} onChange={() => { setMethod(m); setError(""); }} className="accent-neutral-900" />
-              {paymentLabels[m]}{m === "card" && " (test mode)"}
+              {paymentLabels[m]}
             </label>
           ))}
           {method === "card" && <CardFields card={card} onChange={setCard} />}
-          {method === "bank" && <p className="whitespace-pre-line text-sm text-neutral-600">{settings.payments.bankInstructions || "We will send bank details after you order."}</p>}
+          
         </section>
       </div>
       <aside className="panel space-y-3 text-sm lg:sticky lg:top-20">
@@ -121,7 +121,7 @@ export default function CheckoutForm({ products, settings }: { products: Product
         </dl>
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">{error}</p>}
         <button type="submit" className="btn btn-dark w-full" disabled={busy || !methods.length}>
-          {busy ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : method === "card" ? "Place test order" : "Place order"}
+          {busy ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : "Place simulated order"}
         </button>
         <p className="text-xs text-neutral-500">By ordering you accept our <Link href="/terms" className="underline">terms</Link> and <Link href="/privacy" className="underline">privacy policy</Link>.</p>
       </aside>
