@@ -101,7 +101,7 @@ export default async function Home() {
           {[
             [BadgeCheck, "Condition stated", "Every listing says whether it is new, used or refurbished."],
             [CreditCard, "Clear pricing", "TT$ prices, with original price and saving shown on deals."],
-            [Truck, "Delivery or pickup", "Choose your area at checkout and see the fee before ordering."],
+            [Truck, "Online delivery", "Delivery options and fees are shown before ordering."],
             [MapPin, "Local business", "Serving customers in Trinidad and Tobago."],
           ].map(([Icon, title, text]) => {
             const I = Icon as typeof Truck;
