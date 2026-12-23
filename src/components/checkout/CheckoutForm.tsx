@@ -121,7 +121,7 @@ export default function CheckoutForm({ products, settings }: { products: Product
         </dl>
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">{error}</p>}
         <button type="submit" className="btn btn-dark w-full" disabled={busy || !methods.length}>
-          {busy ? <><Loader2 className="size-4 animate-spin" /> Processing…</> : "Place simulated order"}
+          {busy ? <><Loader2 className="size-4 animate-spin" /> Placing order…</> : "Place order"}
         </button>
         <p className="text-xs text-neutral-500">By ordering you accept our <Link href="/terms" className="underline">terms</Link> and <Link href="/privacy" className="underline">privacy policy</Link>.</p>
       </aside>
