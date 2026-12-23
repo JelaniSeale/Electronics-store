@@ -56,7 +56,7 @@ create table public.orders (
   customer_id uuid references public.customers(id) on delete set null,
   full_name text not null, email text not null, phone text not null,
   delivery_label text not null, address text, city text, notes text,
-  payment_method text not null check (payment_method in ('card','bank','cod')),
+  payment_method text not null check (payment_method = 'card'),
   payment_status text not null default 'unpaid' check (payment_status in ('unpaid','paid','simulated')),
   status text not null default 'pending' check (status in ('pending','processing','shipped','delivered','cancelled')),
   is_test boolean not null default false,
