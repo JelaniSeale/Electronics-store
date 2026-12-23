@@ -274,8 +274,10 @@
       "Screen": "7.9-inch LCD, up to 120 Hz",
       "Storage": "256 GB"
     },
-    "images": [],
-    "imageCredit": null,
+    "images": [
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Switch_2.jpg"
+    ],
+    "imageCredit": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2.jpg",
     "featured": true,
     "popular": false,
     "isNew": true
@@ -733,8 +735,10 @@
       "Rear cameras": "Triple 48 MP",
       "Storage": "256GB"
     },
-    "images": [],
-    "imageCredit": null,
+    "images": [
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Apple-iPhone-17-Pro-256GB-Cosmic-Orange.jpg"
+    ],
+    "imageCredit": "https://commons.wikimedia.org/wiki/File:Apple-iPhone-17-Pro-256GB-Cosmic-Orange.jpg",
     "featured": false,
     "popular": false,
     "isNew": true
