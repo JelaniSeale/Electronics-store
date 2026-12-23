@@ -44,12 +44,10 @@ export type Product = {
 export const orderStatuses = ["pending", "processing", "shipped", "delivered", "cancelled"] as const;
 export type OrderStatus = (typeof orderStatuses)[number];
 export type PaymentStatus = "unpaid" | "paid" | "simulated";
-export type PaymentMethod = "card" | "bank" | "cod";
+export type PaymentMethod = "card";
 
 export const paymentLabels: Record<PaymentMethod, string> = {
-  card: "Credit or debit card",
-  bank: "Bank transfer",
-  cod: "Cash on delivery or pickup",
+  card: "Credit or debit card (simulated)",
 };
 
 export type OrderItem = {
