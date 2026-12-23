@@ -31,8 +31,8 @@ export async function placeOrder(input: Input): Promise<Result> {
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Enter a valid email address." };
   if (!phone) return { error: "Enter a Trinidad and Tobago phone number, e.g. (868) 555-1234." };
   if (!delivery) return { error: "Choose a delivery option." };
-  if (delivery.id !== "pickup" && (!address || !city)) return { error: "Enter your delivery address and town." };
-  if (!(["card", "bank", "cod"] as const).includes(method) || !settings.payments[method]) return { error: "Choose a payment method." };
+  if (!address || !city) return { error: "Enter your delivery address and town." };
+  if (method !== "card" || !settings.payments.card) return { error: "Choose a payment method." };
   if (!Array.isArray(input.items) || !input.items.length || input.items.length > 50) return { error: "Your cart is empty." };
   const items = input.items.map((i) => ({ id: String(i.id), quantity: Math.floor(Number(i.quantity)) }));
   if (items.some((i) => !(i.quantity >= 1 && i.quantity <= 99))) return { error: "Check the quantities in your cart." };
